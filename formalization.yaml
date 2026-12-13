@@ -1,0 +1,452 @@
+version: v0.4
+project:
+  name: 'Counting the distinct trees displayed by a tree-child network is #P-complete'
+  description: 'Semple and Wicke (2026) asked whether the #P-completeness of counting distinct displayed
+    trees extends to rooted binary tree-child networks. We prove that it does under polynomial-time
+    Turing reductions, even when the underlying graph is triangle-free and every reticulation has a
+    leaf child. One query followed by polynomial-time arithmetic suffices. For a simple graph with m
+    ≥ 1 vertices and e edges, we construct a network whose distinct-tree count D encodes the entire
+    independence polynomial. The least residue of (−1)^m 2^e D modulo 2^(m+1)+1 counts all independent
+    sets. Expanding the signed integer (−1)^m 2^e D in base −2^(m+1) gives the counts by size. For an
+    n-wire Boolean circuit with n ≥ 2, the coefficient for size n in the conflict graph counts accepting
+    inputs. In these queries all reticulations can lie in a single biconnected component. For membership,
+    a polynomial verifier accepts only the lexicographically first switching for each displayed tree.
+    Lean checks the finite-table verifier, the reduction and polynomial work bounds. The paper explains
+    uniform circuit generation and the simulation on tape machines.'
+  authors:
+  - Michael Mislan
+  license: Apache-2.0
+  responsible_maintainers:
+  - Michael Mislan
+classification:
+  arxiv:
+  - cs.CC
+  - math.CO
+  - q-bio.PE
+  msc2020:
+  - 68Q17
+  - 05C85
+  - 92D15
+sources:
+- title: 'Counting the distinct trees displayed by a tree-child network is #P-complete'
+  authors:
+  - Michael Mislan
+  type: paper
+  relationship: formalizes
+  location: 13 December 2026 revision, Sections 2 to 6 and Appendix A
+  note: Lean proves the results for finite tables, including binary compression, the switching verifier,
+    one-call circuit reduction and structural counts. The library bounds table work, loop iterations,
+    answer sizes and signed intermediate values. The connection to tape-machine definitions through
+    uniform circuit generation and polynomial simulation, the alternative scaffold for disconnected
+    graphs, standard block terminology, the sharper trie running time and experimental checks are manuscript
+    arguments.
+- title: A Sharp Lower Bound for the Number of Phylogenetic Trees Displayed by a Tree-Child Network
+  authors:
+  - Charles Semple
+  - Kristina Wicke
+  type: paper
+  id: https://doi.org/10.1007/s00026-026-00825-x
+  relationship: background
+  location: Annals of Combinatorics (2026), Introduction, doi:10.1007/s00026-026-00825-x
+  note: States the counting question. Its lower bound is not formalized.
+  author_endorsement: not-contacted
+- title: Note on the Maximum Number of Trees Displayed by a Tree-Child Network
+  authors:
+  - Yukihiro Murakami
+  - Charles Semple
+  type: paper
+  id: https://arxiv.org/abs/2606.14464
+  relationship: background
+  location: arXiv:2606.14464 (2026), Introduction
+  note: Context for the counting question.
+  author_endorsement: not-contacted
+- title: 'Counting Trees in a Phylogenetic Network Is #P-Complete'
+  authors:
+  - Simone Linz
+  - Katherine St. John
+  - Charles Semple
+  type: paper
+  id: https://doi.org/10.1137/12089394X
+  relationship: background
+  location: SIAM Journal on Computing 42 (2013), 1768–1776, doi:10.1137/12089394X
+  note: Establishes counting hardness for general rooted binary networks.
+  author_endorsement: not-contacted
+- title: Locating a tree in a phylogenetic network
+  authors:
+  - Leo van Iersel
+  - Charles Semple
+  - Mike Steel
+  type: paper
+  id: https://doi.org/10.1016/j.ipl.2010.07.027
+  relationship: background
+  location: Information Processing Letters 110 (2010), Theorem 2, doi:10.1016/j.ipl.2010.07.027
+  note: An alternative route to membership via polynomial-time tree containment.
+  author_endorsement: not-contacted
+- title: The Complexity of Counting Cuts and of Computing the Probability that a Graph is Connected
+  authors:
+  - J. Scott Provan
+  - Michael O. Ball
+  type: paper
+  id: https://doi.org/10.1137/0212053
+  relationship: background
+  location: SIAM Journal on Computing 12 (1983), 777-788, doi:10.1137/0212053
+  note: Counting vertex covers supplies the classical source hardness via complements.
+  author_endorsement: not-contacted
+related_formalizations: []
+status:
+  scope: Lean proves the results for finite tables, including binary compression, the switching verifier,
+    one-call circuit reduction and structural counts. The library bounds table work, loop iterations,
+    answer sizes and signed intermediate values. The connection to tape-machine definitions through
+    uniform circuit generation and polynomial simulation, the alternative scaffold for disconnected
+    graphs, standard block terminology, the sharper trie running time and experimental checks are manuscript
+    arguments.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+  - propext
+  - Classical.choice
+  - Quot.sound
+automation:
+  methods:
+  - method: agent
+    models:
+    - GPT-6
+    framework: Codex
+    tool_setup: The author directed the research. AI assistants developed the original argument and
+      Lean algebra. GPT-6 in Codex developed the single-query variant and pairwise membership proof,
+      extended the formalization, tested finite instances and revised the manuscript.
+    cost:
+      wall_time: not tracked
+      spend_usd: subscription-based
+      hardware: local machine
+  spend_usd: subscription-based
+  notes: The author directed the research. AI assistants developed the original argument and Lean algebra.
+    GPT-6 in Codex developed the single-query variant and pairwise membership proof, extended the formalization,
+    tested finite instances and revised the manuscript.
+fidelity:
+  divergences: Lean proves the results for finite tables, including binary compression, the switching
+    verifier, one-call circuit reduction and structural counts. The library bounds table work, loop
+    iterations, answer sizes and signed intermediate values. The connection to tape-machine definitions
+    through uniform circuit generation and polynomial simulation, the alternative scaffold for disconnected
+    graphs, standard block terminology, the sharper trie running time and experimental checks are manuscript
+    arguments. Ordered vertices choose an orientation. The formal identity also covers zero vertices
+    as an algebraic convention. The abstract weight lemmas allow general option maps. The primary decoder
+    uses a modular inverse power and the graph decoder verifies the equivalent signed shift.
+review:
+  status: self-assessed
+  notes: Local compiler checks, finite examples and statement review by AI assistants. No independent
+    human review or peer review is claimed.
+alignment:
+  namespace: DisplayedTrees
+  statements:
+  - source: §3, Lemma 4
+    lean: DisplayedTrees.route_distinct
+    module: Solution
+    status: proved
+    note: For a linearly ordered simple graph with decidable adjacency, every item has distinct Boolean
+      destinations. Increasing edges point to their two endpoints. Each ordered nonedge points to its
+      first vertex or to its own private component, represented by none.
+  - source: §5.1, Lemma 10 and Corollary 2
+    lean: DisplayedTrees.route_private
+    module: Solution
+    status: proved
+    note: In the same ordered graph, every vertex has an item whose false destination is that vertex
+      and whose true destination is private. The diagonal pair supplies this item because the graph
+      has no loops.
+  - source: §5.1, Lemma 10
+    lean: DisplayedTrees.item_card_eq
+    module: Solution
+    status: proved
+    note: For every finite linearly ordered simple graph with decidable adjacency, the number of items
+      plus the number of edges equals the square of the vertex count. One slot is saved for every adjacent
+      pair by sharing its marker.
+  - source: §5.1, Lemma 10
+    lean: DisplayedTrees.route_deg
+    module: Solution
+    status: proved
+    note: For each vertex of the finite ordered graph the number of item and Boolean choice pairs routed
+      to it equals the vertex count. Private destinations make up the difference between that count
+      and its graph degree.
+  - source: §5.1, Lemma 9
+    lean: DisplayedTrees.route_indep
+    module: Solution
+    status: proved
+    note: For every finite subset of vertices of an ordered simple graph with decidable adjacency, at
+      most one Boolean option per item lands in the subset if and only if the subset is independent
+      in the graph. This equivalence does not require a finite ambient graph.
+  - source: §4, Lemmas 6–7
+    lean: DisplayedTrees.clusters_eq_iff
+    module: Solution
+    status: proved
+    note: Take finite vertex and item types and a destination map with two different options per item.
+      Two switchings have equal explicit cluster families exactly when the item choices coincide and
+      the two local bit vectors agree at every vertex receiving at least one marker. Other local bits
+      are unrestricted.
+  - source: §4, Lemma 5
+    lean: DisplayedTrees.reach_clusters
+    module: Solution
+    status: proved
+    note: For finite vertex and item types, any destination map and any two switching vectors (item
+      and local), the family of leaf sets reachable by zero or more switched arcs from live nodes equals
+      the explicit family of singletons, scaffold and component unions, and spine cuts. The order is
+      fixed by finite enumerations.
+  - source: §4, Proposition 8 (1)
+    lean: DisplayedTrees.displayed_eq
+    module: Solution
+    status: proved
+    note: For finite vertex and item types with distinct options per item, the cardinality of the image
+      of all switchings under the cluster formula is the sum over item assignments of two to the number
+      of occupied vertices. The bijection retains the local bits only at those vertices.
+  - source: §5.1, Lemma 9 (2)
+    lean: DisplayedTrees.count_eq_weighted_indep
+    module: Solution
+    status: proved
+    note: For arbitrary finite destinations (private or vertex), the sum of 2^k over assignments, with
+      k the number of occupied vertices, equals 2^(m+c) times the sum over item-independent subsets
+      of the product over their vertices v of -1/2^(deg(v)+1). Here m and c are the vertex and item
+      counts and deg counts incoming options. The identity is rational and requires no distinctness
+      premise.
+  - source: §5.1, Lemma 10 (3)
+    lean: DisplayedTrees.modular_count
+    module: Solution
+    status: proved
+    note: For finite types with m vertices and c items, assume each vertex occurs in exactly m item-choice
+      pairs. Modulo 2^(m+1)+1, the sum of the occupancy weights 2^k equals 2^(m+c) times the number
+      of subsets containing at most one destination choice of each item. No primality assumption is
+      made.
+  - source: §5.1, Lemma 10
+    lean: DisplayedTrees.one_query
+    module: Solution
+    status: proved
+    note: For a finite linearly ordered simple graph with decidable adjacency, multiply the number of
+      distinct explicit cluster families by (-2^m)^(m+c), where c counts items. Its least residue modulo
+      2^(m+1)+1 equals the number of independent subsets, including the empty set.
+  - source: §5.1, Lemma 10 and Appendix A
+    lean: DisplayedTrees.path_recovery
+    module: Solution
+    status: proved
+    note: For the same finite ordered simple graphs, the same decoder applied to the number of distinct
+      families of reachable leaf sets over all switches of the subdivided graph returns the exact independent-set
+      count. At m=0 the empty switching gives one family, an algebraic convention only.
+  - source: §5.1, Lemma 13
+    lean: DisplayedTrees.answer_bound
+    module: Solution
+    status: proved
+    note: For every finite ordered simple graph with m vertices and decidable adjacency, the path-based
+      count is at most 2^(m+m^2), by bounding the size of the image by the number of switchings. This
+      bounds output length only.
+  - source: §5.1, Lemma 10 (3)
+    lean: DisplayedTrees.shift_recovery
+    module: Solution
+    status: proved
+    note: For every finite linearly ordered simple graph with decidable adjacency, m vertices and e
+      edges, let D be the number of distinct switched directed-path cluster families. The least residue
+      of (-1)^m times 2^e times D modulo 2^(m+1)+1 equals its number of independent sets. This uses
+      the exact item count and holds also for the empty graph under the algebraic convention.
+  - source: §5.1, Remark 11
+    lean: DisplayedTrees.all_sizes
+    module: Solution
+    status: proved
+    note: For a finite ordered simple graph with decidable adjacency and 0 <= k <= m, the size-k count
+      of independent subsets is recovered from the path count D. Start at (-1)^m times 2^e times D,
+      negate the Euclidean quotient by B = 2^(m+1) exactly m-k times, then take the nonnegative remainder
+      modulo B.
+  - source: §4 and Appendix A
+    lean: DisplayedTrees.retained_subgraph
+    module: Solution
+    status: proved
+    note: For all finite vertex and item types, any two-option destination map and any switching, every
+      retained arc of the subdivided network is an arc of the full network. At a reticulation the bit
+      selects one input.
+  - source: §4, Lemma 5 and Appendix A
+    lean: DisplayedTrees.deletion_clusters
+    module: Solution
+    status: proved
+    note: For every such map and switching, the descendant leaf sets computed by directed reachability
+      with retained reticulations equal the path clusters obtained after contracting those reticulations.
+      Each reticulation duplicates its leaf child’s singleton cluster.
+  - source: §3, Lemma 4
+    lean: DisplayedTrees.network_valid
+    module: Solution
+    status: proved
+    note: For every nonempty finite linearly ordered simple graph with decidable adjacency, the padded
+      graph with unary subdivisions is finite and has a source reaching every live vertex. Layers strictly
+      increase along arcs. Ordinary nodes have at most one parent, all nodes at most two children and
+      tips none. Every live non-tip retains a fixed ordinary child. Reticulation inputs have pairwise
+      distinct parent positions. Each reticulation has exactly two parents and a unique child which
+      is a leaf. Each vertex has a private marker on its spine. This is the subdivided model before
+      unary suppression.
+  - source: §5.1, Lemma 10 and Remark 11
+    lean: DisplayedTrees.recover_from_deletions
+    module: Solution
+    status: proved
+    note: Let D count distinct families of leaf sets reachable from live vertices after deleting unselected
+      inputs over all switchings of the padded graph. For any finite ordered simple graph with decidable
+      adjacency and m vertices, D is at most 2^(m+m^2). The signed shift of D using the edge count recovers
+      the total number of independent subsets, and for every k from zero through m the digit decoder
+      returns their size-k count. At m=0 the empty family is counted once.
+  - source: §2, Lemma 3 and Appendix A
+    lean: DisplayedTrees.suppression
+    module: Solution
+    status: proved
+    note: For any finite vertex and item types, option map and switching, keep all tips and nodes with
+      at least two surviving children, bypassing chains of discarded vertices. The family of leaf sets
+      reachable from kept live nodes in this compressed graph equals the original family after input
+      deletion. This concerns switching first, then suppression.
+  - source: §5.1, Remark 11 and Appendix A
+    lean: DisplayedTrees.reduced_recovery
+    module: Solution
+    status: proved
+    note: For every finite ordered simple graph with decidable adjacency, count the distinct descendant-set
+      families after deleting the unchosen inputs and suppressing unary nodes in each switching. That
+      count is at most 2^(m+m^2) for m vertices. Its signed shift recovers the total number of independent
+      subsets and the digit at position m-k recovers their size-k count for each 0 <= k <= m. Zero vertices
+      use the empty-family convention.
+  - source: Appendix A, Binary input
+    lean: DisplayedTrees.binary_count
+    module: Solution
+    status: proved
+    note: For finite vertex and item sets, the number of distinct cluster families after compressing
+      the unswitched graph and then switching equals the count obtained by deleting the unused inputs
+      before compression. No degree or positivity hypothesis is needed for this equality.
+  - source: §2, Lemma 3
+    lean: DisplayedTrees.display_iff
+    module: Solution
+    status: proved
+    note: For any binary tree-child network and proposed cluster family, a rooted subgraph with unique
+      inputs covering the leaves along its selected paths realizes the family exactly when some switching
+      realizes it. Leaves identify their own labels.
+  - source: §5.2, Lemma 15
+    lean: DisplayedTrees.fibre_test
+    module: Solution
+    status: proved
+    note: Two switchings of a binary tree-child network give the same family exactly when every ordered
+      pair of choices of the first passes the split test against the second family, including the dummy
+      coordinate.
+  - source: §5.2, Lemma 16
+    lean: DisplayedTrees.canonical_switchings
+    module: Solution
+    status: proved
+    note: For a binary tree-child network with a finite linearly ordered switch set, the count equals
+      the cardinality of strings passing the forced-flip canonicality test against their own hierarchy.
+  - source: §1 and §6, Proposition 18
+    lean: DisplayedTrees.normal_count
+    module: Solution
+    status: proved
+    note: For a binary tree-child network with a finite switch set and incomparable parent pairs the
+      distinct-tree count is two raised to the number of switches.
+  - source: §6, Proposition 18
+    lean: DisplayedTrees.temporal_count
+    module: Solution
+    status: proved
+    note: The count is two raised to the number of reticulations for binary tree-child networks with
+      a finite switch set and a time map to a linear order that increases on ordinary arcs and is constant
+      into reticulations.
+  - source: §6, Proposition 19
+    lean: DisplayedTrees.bridge_count
+    module: Solution
+    status: proved
+    note: For an undirected bridge u to v of a binary tree-child network the count is the product of
+      the two switched-family image sizes obtained by truncating at v and restricting below v.
+  - source: §§5.2–5.3, Theorem 1 and Appendix A
+    lean: DisplayedTrees.table_membership
+    module: Solution
+    status: proved
+    note: For every finite vertex type and ordered finite switch type, a table predicate of charged
+      work at most (vertices + switches + 8)^97 counts each valid network by its accepting switch strings.
+      The library gives one depth-32 program and proves Boolean evaluation correct.
+  - source: §5.3, Corollary 2 and Appendix A
+    lean: DisplayedTrees.bridge
+    module: Solution
+    status: proved
+    note: For every nonempty finite ordered simple graph with decidable adjacency the live subtype supports
+      exactly the compressed arcs. It is binary tree-child with leaf children of reticulations, no undirected
+      triangles and the binary switching count.
+  - source: §5.1, Lemma 13 and Appendix A
+    lean: DisplayedTrees.query_size
+    module: Solution
+    status: proved
+    note: On every such finite graph, including order zero, the number of compressed live vertices is
+      at most 7(m + m^2) for m source vertices.
+  - source: §5.3, Lemma 17
+    lean: DisplayedTrees.source_reduction
+    module: Solution
+    status: proved
+    note: For each topologically numbered binary Boolean circuit with n at least two wires, the number
+      of independent sets of size n in the conflict graph equals its number of accepting input strings.
+  - source: §5.3, Theorem 1 and Corollary 2
+    lean: DisplayedTrees.circuit_hardness
+    module: Solution
+    status: proved
+    note: For an n-wire Boolean circuit with n at least two, the 8n-record conflict graph gives a binary
+      tree-child query with the specified compressed arcs, triangle exclusion and leaf children at all
+      reticulations. The size-n coefficient decoded from the signed and scaled answer counts accepting
+      inputs. For m = 8n, vertices are bounded by 7(m + m^2), switches by m + m^2, the answer by 2^(m
+      + m^2) and scan magnitudes by 2^(m(m+1)).
+  - source: §5.1, Remark 14
+    lean: DisplayedTrees.regular_half
+    module: Solution
+    status: proved
+    note: In a finite ordered d-regular simple graph with decidable adjacency and d positive, any independent
+      set has size at most half the order rounded down.
+  - source: §5.1, Remark 14
+    lean: DisplayedTrees.regular_budget
+    module: Solution
+    status: proved
+    note: For a finite ordered d-regular simple graph of order m, with decidable adjacency and s private
+      markers per vertex, twice the switch count is m(2 + d + 2s).
+  - source: §5.1, Remark 14
+    lean: DisplayedTrees.regular_interpolation
+    module: Solution
+    status: proved
+    note: For a finite ordered simple d-regular graph with decidable adjacency and d > 0, the independent-set
+      count is the Lagrange interpolant evaluated at 1, using normalized path counts sampled at -2^(-(d+s+1)),
+      using s from zero through half the order rounded down.
+  - source: Appendix A, One blob for the formal construction
+    lean: DisplayedTrees.single_blob
+    module: Solution
+    status: proved
+    note: For every nonempty connected finite ordered simple graph with decidable adjacency, deleting
+      any vertex of the compressed query leaves any two surviving reticulations connected in the underlying
+      graph.
+  - source: §5.3, Lemma 17 and Appendix A
+    lean: DisplayedTrees.conflict_single_blob
+    module: Solution
+    status: proved
+    note: Every circuit conflict graph has a compressed query with all surviving reticulations pairwise
+      connected after deletion of any one vertex.
+  - source: §5.3, Lemma 17 and Appendix A
+    lean: DisplayedTrees.source_table
+    module: Solution
+    status: proved
+    note: The adjacency table of an n-wire circuit contains (8n)^2 distinct ordered record pairs and
+      its true entries are exactly the conflict edges.
+  - source: §5.3, Lemma 17 and Appendix A
+    lean: DisplayedTrees.source_edges
+    module: Solution
+    status: proved
+    note: Scanning the strict upper triangle of the circuit record table yields exactly the undirected
+      edge count used by the decoder.
+  - source: §5.3, Theorem 1
+    lean: DisplayedTrees.verifier_reduction
+    module: Solution
+    status: proved
+    note: For any function represented by a family of verifier circuits with between two and a(length
+      + 1)^k wires, the explicit query is valid, obeys polynomial size bounds and recovers the function
+      from every oracle correct on triangle-free binary tree-child networks with leaf children at reticulations.
+      Uniform generation is needed for the machine interpretation.
+  - source: §6, Corollary 20
+    lean: DisplayedTrees.decompose
+    module: Solution
+    status: proved
+    note: For any binary tree-child network with v vertices satisfying the vertex-deletion level bound
+      k, there exists a list of unsplittable factors with product equal to the count. Total vertices
+      are at most 2(v-1), total local switchings at most (v-1)2^k and the sum of their vertex-weighted
+      costs at most 2(v-1)2^k.
+  - source: §6, Corollary 21
+    lean: DisplayedTrees.level_one
+    module: Solution
+    status: proved
+    note: Every binary tree-child network with vertex-deletion level at most one has count two raised
+      to the number of reticulations whose two parents are nonadjacent. No decomposition is supplied.
+acknowledgements: Built on Lean 4 and Mathlib.
